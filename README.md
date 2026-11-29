@@ -1,5 +1,5 @@
 > [!NOTE]
-> **This skill now lives in the main collection: [milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills/tree/main/skills/app-store-optimizer)**. Please ⭐ star it there; that's where updates land first.
+> **This skill lives in the main collection: [milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills/tree/main/skills/app-store-optimizer)**. Please ⭐ star it there; that's where updates land first.
 > Docs: **https://milad-ahmd.github.io/agent-skills/skills/app-store-optimizer/** · Claude Code: `/plugin install all-skills --marketplace milad-ahmd/agent-skills`
 
 <div align="center">
@@ -48,13 +48,29 @@ Write Google Play short descriptions for my app
 
 The full workflow, rules and output format are in [`SKILL.md`](skills/app-store-optimizer/SKILL.md).
 
+## 🔎 Sample output
+
+`copy_limits.py` is plain Python 3 with no dependencies. Real output on two Google Play title options and a short description:
+
+```text
+$ python3 copy_limits.py listing.txt
+
+OK      29/30   google-play.title              Budget Planner: Money Tracker
+OVER    36/30   google-play.title              Budget Planner & Expense Tracker App
+OK      68/80   google-play.short-description  Track spending, plan a monthly budget and see where your ...
+OK     146/4000 google-play.full-description   Plan a monthly budget in two minutes and see where every ...
+4 item(s), 1 over a limit, 0 rule error(s)
+```
+
+fastlane's `metadata/android/<locale>/` files map straight to these headers, so every locale can be checked at once. Apple's fields are not checked (their help pages could not be verified), and the skill says so.
+
 ## 🧩 More skills
 
 See the full collection: **[milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills)**.
 
 ## 🤝 Contributing
 
-Issues and PRs are welcome, especially real-world before/after examples.
+This repo is a read-only mirror. Please open issues and PRs in **[milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills)**.
 
 ## 📄 License
 
